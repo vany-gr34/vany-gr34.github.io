@@ -1,388 +1,507 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kaouthar Hamdan — AI & Data Science</title>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
-<style>
-:root{
-  --dg:#0A3323; --moss:#839958; --beige:#F7F4D5; --rose:#D3968C; --teal:#105666; --cat:#16151a;
-  --px:'Pixelify Sans',monospace; --mono:'VT323',monospace; --body:'DM Sans',sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  background:var(--dg);color:var(--beige);font-family:var(--body);line-height:1.6;overflow-x:hidden;
-  background-image:
-    radial-gradient(circle at 15% 10%,rgba(211,150,140,.28),transparent 40%),
-    radial-gradient(circle at 90% 40%,rgba(16,86,102,.55),transparent 45%),
-    radial-gradient(circle at 20% 90%,rgba(131,153,88,.3),transparent 40%),
-    radial-gradient(rgba(247,244,213,.09) 1.5px,transparent 1.5px);
-  background-size:auto,auto,auto,22px 22px;background-attachment:fixed;
-}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
-section{padding:4.5rem 0}
-
-/* NAV */
-nav{position:sticky;top:.8rem;z-index:50;max-width:800px;margin:.8rem auto 0;
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  padding:.55rem 1.2rem;border-radius:999px;
-  background:linear-gradient(180deg,#fff9 0%,var(--beige) 45%,#e6e2bb 100%);
-  border:2px solid var(--dg);box-shadow:0 4px 0 var(--rose);color:var(--dg)}
-.logo{font-family:var(--px);font-weight:700;font-size:1.05rem}
-.logo b{color:var(--rose)}
-nav ul{display:flex;gap:1.1rem;list-style:none;font-family:var(--mono);font-size:1.2rem}
-nav a{text-decoration:none}
-nav a:hover{color:var(--teal);text-decoration:underline wavy var(--rose)}
-
-/* WINDOW */
-.win{background:var(--beige);color:var(--dg);border:2px solid var(--dg);border-radius:14px;
-  box-shadow:6px 6px 0 var(--rose);overflow:hidden;--c1:var(--moss);--c2:var(--rose);
-  transition:transform .2s,box-shadow .2s}
-.win:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--rose)}
-.bar{display:flex;align-items:center;gap:.4rem;padding:.4rem .8rem;color:var(--dg);
-  background:linear-gradient(90deg,var(--c1),var(--c2));border-bottom:2px solid var(--dg);
-  font-family:var(--mono);font-size:1.15rem;letter-spacing:.03em}
-.bar i{width:11px;height:11px;border-radius:50%;background:var(--beige);border:1.5px solid var(--dg)}
-.bar span{margin-left:.4rem;flex:1}
-.bar em{font-style:normal;font-size:1rem;opacity:.8}
-.bar a{font-size:1.1rem;text-decoration:none;background:var(--beige);padding:0 .6rem;border-radius:999px;border:1.5px solid var(--dg)}
-.bar a:hover{background:var(--dg);color:var(--beige)}
-.body{padding:1.4rem}
-.pk{--c1:var(--rose);--c2:#f0c4bb}
-.tl{--c1:var(--teal);--c2:var(--moss)}
-.tl .bar{color:var(--beige)}
-.tl .bar i{border-color:var(--beige);background:transparent}
-
-/* HEADINGS */
-.sec-title{font-family:var(--px);font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem);
-  margin-bottom:2rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
-.sec-title small{font-family:var(--mono);font-size:1.3rem;font-weight:400;color:var(--dg);
-  background:var(--rose);padding:0 .6rem;border-radius:999px;border:2px solid var(--beige)}
-.sec-title::after{content:'✦ ✦ ✦';color:var(--rose);font-size:1rem;letter-spacing:.3em}
-
-/* BUTTONS */
-.btn{display:inline-block;padding:.65rem 1.5rem;border-radius:999px;text-decoration:none;
-  font-family:var(--mono);font-size:1.25rem;border:2px solid var(--dg);color:var(--dg);
-  background:linear-gradient(180deg,#fff 0%,var(--rose) 55%,#c47f74 100%);
-  box-shadow:0 4px 0 var(--dg);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--dg)}
-.btn.g{background:linear-gradient(180deg,#fff 0%,var(--moss) 55%,#6e8349 100%)}
-.btn.b{background:linear-gradient(180deg,#d9f0f4 0%,var(--teal) 60%,#0a3e4a 100%);color:var(--beige)}
-
-/* HERO */
-#hero{padding:3.5rem 0 2rem}
-.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:center}
-.chip{display:inline-block;font-family:var(--mono);font-size:1.2rem;background:var(--moss);color:var(--dg);
-  padding:0 .8rem;border-radius:999px;border:2px solid var(--dg);margin-bottom:.8rem}
-.chip::before{content:'● ';color:var(--teal);animation:bl 1.4s steps(2) infinite}
-@keyframes bl{50%{opacity:0}}
-h1{font-family:var(--px);font-weight:700;font-size:clamp(3rem,9vw,6.4rem);line-height:.95;letter-spacing:-.02em;
-  background:linear-gradient(180deg,#fff 0%,var(--beige) 30%,var(--rose) 60%,var(--moss) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(3px 3px 0 var(--teal)) drop-shadow(5px 5px 0 var(--dg))}
-.role{font-family:var(--mono);font-size:1.6rem;color:var(--rose);margin:.8rem 0}
-.role b{color:var(--moss);font-weight:400}
-.desc{max-width:500px;color:#f7f4d5cc;margin-bottom:1.6rem}
-.ctas{display:flex;gap:.9rem;flex-wrap:wrap}
-.sticker{text-align:center}
-.orb{width:210px;height:210px;border-radius:50%;margin:0 auto 1rem;display:grid;place-items:end center;overflow:hidden;
-  border:3px solid var(--beige);box-shadow:0 0 0 6px var(--rose),0 0 50px rgba(211,150,140,.6);
-  background:radial-gradient(circle at 30% 25%,#fff 0,var(--beige) 35%,var(--rose) 100%);animation:fl 4s ease-in-out infinite}
-.orb svg{width:150px;height:175px}
-@keyframes fl{50%{transform:translateY(-12px) rotate(3deg)}}
-.sticker p{font-family:var(--mono);font-size:1.3rem;color:var(--moss)}
-
-/* ABOUT */
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:1.8rem;align-items:start}
-.about p{margin-bottom:.9rem}
-.about p b{color:var(--teal)}
-.row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:2px dotted var(--moss);font-size:.9rem}
-.row:last-child{border:none}
-.row span:first-child{font-family:var(--mono);font-size:1.15rem;color:var(--teal)}
-.row a{font-weight:700;text-decoration:underline wavy var(--rose)}
-.ok{background:var(--moss);padding:0 .6rem;border-radius:999px;border:1.5px solid var(--dg);font-weight:700}
-
-/* SKILLS / TAGS */
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem}
-.tags span{font-family:var(--mono);font-size:1.1rem;padding:0 .7rem;border-radius:999px;background:#fff8;border:1.5px solid var(--dg)}
-.tags span:nth-child(3n+1){background:var(--rose)}
-.tags span:nth-child(3n+2){background:var(--moss)}
-
-/* PROJECTS */
-.projects{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem}
-.feat{grid-column:1/-1}
-.win h3{font-family:var(--px);font-size:1.3rem;margin-bottom:.4rem;line-height:1.2}
-.win p{font-size:.92rem;margin-bottom:.9rem}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-bottom:.9rem;font-family:var(--mono);font-size:1.15rem}
-.flow span{background:var(--teal);color:var(--beige);padding:0 .7rem;border-radius:6px;border:2px solid var(--dg)}
-.flow i{font-style:normal;color:var(--rose)}
-
-/* EXPERIENCE */
-.time{position:relative;padding-left:2.2rem;display:grid;gap:1.6rem}
-.time::before{content:'';position:absolute;left:.7rem;top:0;bottom:0;border-left:3px dashed var(--rose)}
-.time .win{position:relative}
-.time .win::before{content:'✦';position:absolute;left:-2.2rem;top:.3rem;width:1.5rem;height:1.5rem;display:grid;place-items:center;
-  border-radius:50%;background:var(--rose);color:var(--dg);font-size:.9rem;border:2px solid var(--beige)}
-.time p{margin:0!important}
-
-/* BEYOND */
-.beyond .win p{margin:0}
-.beyond .win b{font-family:var(--mono);font-size:1.2rem;color:var(--teal);font-weight:400}
-.beyond .win p+p{margin-top:.8rem}
-
-/* CONTACT */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
-.contact h2{font-family:var(--px);font-size:clamp(2.2rem,5vw,3.6rem);line-height:1}
-.contact h2 em{font-style:normal;color:var(--rose)}
-.looking{margin-top:1.8rem}
-.looking .body{background:#f4b0c8;background:var(--rose)}
-.links{display:grid;gap:1rem}
-.links a{display:flex;justify-content:space-between;gap:1rem;align-items:center;text-decoration:none;
-  padding:.8rem 1.2rem;border-radius:999px;border:2px solid var(--dg);color:var(--dg);
-  background:linear-gradient(180deg,#fff 0%,var(--beige) 50%,#e3dfb6 100%);box-shadow:0 4px 0 var(--rose);transition:transform .15s}
-.links a:hover{transform:translateX(6px)}
-.links small{font-family:var(--mono);font-size:1.1rem;color:var(--teal);display:block;line-height:1}
-.links b{font-size:.95rem;word-break:break-all}
-.catwrap{display:flex;justify-content:flex-end;margin:0 2rem -.2rem}
-.catwrap svg{width:110px;height:128px}
-
-footer{border-top:3px dashed var(--rose);padding:1.6rem 1.5rem;text-align:center;font-family:var(--mono);font-size:1.2rem;color:var(--rose)}
-footer span{color:var(--moss)}
-
-@media(max-width:860px){
-  nav ul{display:none}nav{justify-content:center}
-  .hero-grid,.about,.projects,.contact{grid-template-columns:1fr}
-  .orb{width:170px;height:170px}.orb svg{width:120px;height:140px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kaouthar Hamdan · AI &amp; Software Engineering</title>
+  <meta name="description" content="Kaouthar Hamdan, Master's student in AI and Data Science at FST Tangier. AI engineering, RAG, LLM agents and data pipelines. Looking for a 6-month PFE from February 2027." />
+  <meta name="theme-color" content="#f6ece8" />
+  <meta property="og:title" content="Kaouthar Hamdan · AI & Software Engineering" />
+  <meta property="og:description" content="AI engineering, RAG, LLM agents and data pipelines. Looking for a 6-month PFE from February 2027." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='42' fill='%23e9c3c7'/%3E%3Ccircle r='22' fill='%23c98a95'/%3E%3Cpath d='M0 0m-3 0a3 3 0 1 1 6 0a9 9 0 1 1-18 0a15 15 0 1 1 30 0' fill='none' stroke='%238e3f55' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("kh-garden")==="night")document.documentElement.setAttribute("data-mood","night")}catch(e){}</script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="cat" viewBox="0 0 120 140">
-    <path d="M90 124C126 124 128 84 108 80" fill="none" stroke="#16151a" stroke-width="9" stroke-linecap="round"/>
-    <path d="M28 134C20 92 36 68 60 68s40 24 32 66z" fill="#16151a"/>
-    <ellipse cx="48" cy="130" rx="11" ry="7" fill="#16151a"/><ellipse cx="72" cy="130" rx="11" ry="7" fill="#16151a"/>
-    <path d="M32 40L30 10l22 14zM88 40l2-30L68 24z" fill="#16151a"/>
-    <path d="M35 30l-1-12 10 7zM85 30l1-12-10 7z" fill="#D3968C"/>
-    <ellipse cx="60" cy="50" rx="31" ry="26" fill="#16151a"/>
-    <ellipse cx="48" cy="49" rx="6.5" ry="7.5" fill="#839958"/><ellipse cx="72" cy="49" rx="6.5" ry="7.5" fill="#839958"/>
-    <ellipse cx="48" cy="49" rx="1.8" ry="6" fill="#16151a"/><ellipse cx="72" cy="49" rx="1.8" ry="6" fill="#16151a"/>
-    <circle cx="50" cy="46" r="1.6" fill="#fff"/><circle cx="74" cy="46" r="1.6" fill="#fff"/>
-    <path d="M56 58h8l-4 5z" fill="#D3968C"/>
-    <path d="M60 63q-5 6-10 3M60 63q5 6 10 3M30 54l-14-3M30 60l-14 3M90 54l14-3M90 60l14 3" fill="none" stroke="#F7F4D5" stroke-width="1.4" stroke-linecap="round"/>
-    <path d="M60 76l-14-7v14zM60 76l14-7v14z" fill="#D3968C" stroke="#F7F4D5" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="76" r="4" fill="#F7F4D5"/>
-  </symbol>
-</svg>
+  <!-- shapes used all over the page -->
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="rose" viewBox="-50 -50 100 100" overflow="visible">
+        <path d="M-3 22 C-20 32 -38 26 -46 12 C-30 6 -14 10 -3 22Z" fill="var(--leaf, #a3bb9f)"/>
+        <path d="M3 22 C20 34 38 28 46 14 C30 6 14 10 3 22Z" fill="var(--leaf2, #6f8f72)"/>
+        <path d="M0 26 C-20 26 -32 12 -30 -4 C-28 -20 -14 -28 0 -25 C14 -28 28 -20 30 -4 C32 12 20 26 0 26Z"
+              fill="var(--r1, #efcdd0)" stroke="var(--r3, #a85c6b)" stroke-width=".8" stroke-opacity=".45"/>
+        <path d="M-23 -1 C-22 -17 -8 -23 2 -17 C-8 -15 -17 -9 -23 -1Z" fill="var(--r2, #dba5ad)"/>
+        <path d="M23 -1 C22 -17 8 -23 -2 -17 C8 -15 17 -9 23 -1Z" fill="var(--r2, #dba5ad)"/>
+        <path d="M-18 8 C-8 19 8 19 18 8 C8 13 -8 13 -18 8Z" fill="var(--r2, #dba5ad)"/>
+        <circle cy="-3" r="11.5" fill="var(--r2, #dba5ad)"/>
+        <path d="M0 -3m-2 0a2 2 0 1 1 4 0a5 5 0 1 1 -10 0a8.5 8.5 0 1 1 17 0" fill="none"
+              stroke="var(--r3, #a85c6b)" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
 
-<nav>
-  <div class="logo">kh<b>.dev</b> ✿</div>
-  <ul>
-    <li><a href="#about">about</a></li>
-    <li><a href="#skills">skills</a></li>
-    <li><a href="#projects">projects</a></li>
-    <li><a href="#experience">experience</a></li>
-    <li><a href="#beyond">beyond</a></li>
-    <li><a href="#contact">contact</a></li>
-  </ul>
-</nav>
+      <symbol id="dragonfly" viewBox="-60 -40 120 90" overflow="visible">
+        <g class="wings">
+          <ellipse class="w w1" cx="-24" cy="-10" rx="26" ry="8" />
+          <ellipse class="w w2" cx="24" cy="-10" rx="26" ry="8" />
+          <ellipse class="w w3" cx="-21" cy="2" rx="22" ry="7" />
+          <ellipse class="w w4" cx="21" cy="2" rx="22" ry="7" />
+        </g>
+        <circle cx="0" cy="-20" r="6.5" fill="#5f7d62"/>
+        <circle cx="-3" cy="-23" r="2.4" fill="#2e3f33"/><circle cx="3" cy="-23" r="2.4" fill="#2e3f33"/>
+        <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#6f8f72"/>
+        <path d="M0 0 L0 44" stroke="#6f8f72" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M0 8 L0 40" stroke="#c98a95" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="moth" viewBox="-60 -40 120 90" overflow="visible">
+        <g class="wings">
+          <path class="w w1" d="M-3 -10 C-20 -34 -50 -32 -54 -16 C-56 -4 -34 2 -3 -2Z"/>
+          <path class="w w2" d="M3 -10 C20 -34 50 -32 54 -16 C56 -4 34 2 3 -2Z"/>
+          <path class="w w3" d="M-3 0 C-22 4 -38 14 -32 26 C-24 34 -10 22 -3 8Z"/>
+          <path class="w w4" d="M3 0 C22 4 38 14 32 26 C24 34 10 22 3 8Z"/>
+          <circle class="spot" cx="-30" cy="-15" r="4.5"/><circle class="spot" cx="30" cy="-15" r="4.5"/>
+        </g>
+        <ellipse cx="0" cy="2" rx="4.2" ry="15" fill="#2a201d"/>
+        <path d="M-1 -12 C-6 -22 -12 -28 -18 -30 M1 -12 C6 -22 12 -28 18 -30" fill="none" stroke="#2a201d" stroke-width="1.4" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="chip">seeking PFE · 4–6 months · AI / Data</span>
-      <h1>Kaouthar<br>Hamdan</h1>
-      <p class="role"><b>&gt;</b> AI &amp; Data Science Student</p>
-      <p class="desc">I build intelligent systems — RAG, NLP, computer vision and LLM pipelines — on top of clean, scalable data foundations. Playful on the surface, serious about the engineering underneath.</p>
-      <div class="ctas">
-        <a href="#projects" class="btn">View Projects →</a>
-        <a href="https://github.com/vany-gr34" target="_blank" class="btn g">GitHub</a>
-        <a href="#contact" class="btn b">Contact</a>
-      </div>
-    </div>
-    <div class="sticker">
-      <div class="orb"><svg><use href="#cat"/></svg></div>
-      <p>~/kaouthar-hamdan $ whoami</p>
-    </div>
+  <!-- falling petals and leaves -->
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <!-- dragonflies that wander the page -->
+  <div class="flyers" aria-hidden="true"></div>
+  <div class="lantern" aria-hidden="true"></div>
+
+  <!-- the garden fairy: a sweet one by day, a frightening one by night -->
+  <div class="fairy-wrap at-top">
+    <p class="fairy-say" role="status" aria-live="polite"></p>
+    <button class="fairy" type="button" aria-label="Say hello to the garden fairy">
+      <svg viewBox="0 0 200 240" aria-hidden="true" overflow="visible">
+        <!-- DAY FAIRY -->
+        <g class="fy-day">
+          <g class="fy-wings">
+            <g transform="rotate(-28 60 118)"><ellipse class="wg wl" cx="60" cy="118" rx="40" ry="21"/></g>
+            <g transform="rotate(28 140 118)"><ellipse class="wg wr" cx="140" cy="118" rx="40" ry="21"/></g>
+            <g transform="rotate(24 72 152)"><ellipse class="wg wl2" cx="72" cy="152" rx="25" ry="13"/></g>
+            <g transform="rotate(-24 128 152)"><ellipse class="wg wr2" cx="128" cy="152" rx="25" ry="13"/></g>
+          </g>
+          <path d="M93 192 L91 218 M107 192 L109 218" stroke="#f3d2c4" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="90" cy="220" rx="5" ry="3" fill="#c98a95"/><ellipse cx="110" cy="220" rx="5" ry="3" fill="#c98a95"/>
+          <path d="M100 114 C82 118 72 156 66 192 C78 202 122 202 134 192 C128 156 118 118 100 114Z" fill="#a3bb9f"/>
+          <path d="M66 192 C72 184 78 196 84 188 C90 198 96 186 100 196 C104 186 110 198 116 188 C122 196 128 184 134 192 C122 202 78 202 66 192Z" fill="#efcdd0"/>
+          <path d="M100 118 C96 132 96 150 100 168" stroke="#7e9a7f" stroke-width="1.2" fill="none" opacity=".6"/>
+          <path class="fy-arm-l" d="M86 130 C74 142 70 152 64 162" stroke="#f3d2c4" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <g class="fy-wand">
+            <path d="M114 130 C126 138 134 144 142 140" stroke="#f3d2c4" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M142 140 L160 106" stroke="#b89a5e" stroke-width="2.2" stroke-linecap="round"/>
+            <path class="fy-star" d="M160 94 L163 102 L171 103 L165 108 L167 116 L160 111 L153 116 L155 108 L149 103 L157 102Z" fill="#f2dc9a" stroke="#b89a5e" stroke-width="1"/>
+          </g>
+          <g class="fy-head">
+            <path d="M58 80 C56 42 80 28 100 28 C120 28 144 42 142 80 C144 102 134 116 124 118 L76 118 C66 116 56 102 58 80Z" fill="#d99aa5"/>
+            <circle cx="100" cy="84" r="33" fill="#f8dfd4"/>
+            <path d="M68 78 C70 54 88 46 100 50 C108 46 128 52 132 78 C124 66 112 60 104 64 C96 58 80 64 68 78Z" fill="#d99aa5"/>
+            <use href="#rose" x="70" y="30" width="22" height="22"/><use href="#rose" x="88" y="22" width="26" height="26"/><use href="#rose" x="110" y="30" width="22" height="22"/>
+            <g class="fy-eye"><ellipse cx="87" cy="86" rx="7.5" ry="8.5" fill="#fff"/><g class="pupil" data-cx="87" data-cy="86"><circle cx="87" cy="86" r="5" fill="#3a2b2f"/><circle cx="85" cy="84" r="1.8" fill="#fff"/></g></g>
+            <g class="fy-eye"><ellipse cx="113" cy="86" rx="7.5" ry="8.5" fill="#fff"/><g class="pupil" data-cx="113" data-cy="86"><circle cx="113" cy="86" r="5" fill="#3a2b2f"/><circle cx="111" cy="84" r="1.8" fill="#fff"/></g></g>
+            <ellipse class="fy-cheek" cx="78" cy="99" rx="6.5" ry="4" fill="#ec9fae"/><ellipse class="fy-cheek" cx="122" cy="99" rx="6.5" ry="4" fill="#ec9fae"/>
+            <path class="fy-smile" d="M93 101 Q100 108 107 101" stroke="#8e3f55" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path class="fy-grin" d="M92 100 Q100 112 108 100 Z" fill="#8e3f55"/>
+          </g>
+        </g>
+
+        <!-- NIGHT FAIRY -->
+        <g class="fy-night">
+          <g class="fy-wings">
+            <path class="wg wl" d="M96 120 C70 78 30 72 14 92 C26 98 18 108 30 112 C22 122 34 128 30 138 C48 136 60 146 74 140 C80 132 90 128 96 120Z"/>
+            <path class="wg wr" d="M104 120 C130 78 170 72 186 92 C174 98 182 108 170 112 C178 122 166 128 170 138 C152 136 140 146 126 140 C120 132 110 128 104 120Z"/>
+            <circle cx="40" cy="104" r="5" fill="#8e1d31"/><circle cx="160" cy="104" r="5" fill="#8e1d31"/>
+          </g>
+          <path d="M94 194 L92 226 M106 194 L109 224" stroke="#9aa396" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M100 112 C80 118 72 158 62 198 L70 190 L74 204 L82 192 L88 208 L94 194 L100 212 L106 194 L113 208 L118 192 L126 204 L130 190 L138 198 C128 158 120 118 100 112Z" fill="#161c18" stroke="#2f2a2a" stroke-width="1"/>
+          <path d="M86 128 C74 146 70 162 68 178" stroke="#9aa396" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <path d="M66 178 L60 186 M68 179 L66 189 M70 178 L72 188" stroke="#9aa396" stroke-width="1.6" stroke-linecap="round"/>
+          <g class="fy-wand">
+            <path d="M114 128 C128 138 136 146 144 142" stroke="#9aa396" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M144 142 C150 128 148 116 154 104" stroke="#2a3a2d" stroke-width="2" fill="none"/>
+            <use href="#rose" x="142" y="86" width="26" height="26" transform="rotate(30 155 99)"/>
+          </g>
+          <g class="fy-head">
+            <path d="M60 84 C56 40 82 26 100 26 C122 26 146 42 140 86 C142 120 150 150 146 176 C136 156 132 136 126 122 L74 122 C70 138 62 158 54 176 C50 148 58 120 60 84Z" fill="#0d0f0e"/>
+            <ellipse cx="100" cy="86" rx="30" ry="35" fill="#c3cabd"/>
+            <path d="M70 84 C72 56 90 48 100 52 C104 70 98 92 92 110 C88 92 80 82 70 84Z" fill="#0d0f0e"/>
+            <path d="M130 84 C128 60 116 50 108 52 C112 64 110 74 114 86 C118 78 124 78 130 84Z" fill="#0d0f0e"/>
+            <path d="M66 52 L70 38 L76 50 L82 32 L88 48 L94 28 L100 46 L106 28 L112 48 L118 32 L124 50 L130 38 L134 52" stroke="#1f2a22" stroke-width="3" fill="none" stroke-linejoin="round"/>
+            <ellipse cx="86" cy="94" rx="10" ry="8" fill="#5a4a52" opacity=".55"/><ellipse cx="114" cy="94" rx="10" ry="8" fill="#5a4a52" opacity=".55"/>
+            <g class="fy-eye"><ellipse cx="87" cy="88" rx="8" ry="9.5" fill="#050505"/><g class="pupil" data-cx="87" data-cy="88"><circle class="glow" cx="87" cy="88" r="2.8" fill="#ff3b4e"/></g></g>
+            <g class="fy-eye"><ellipse cx="113" cy="88" rx="8" ry="9.5" fill="#050505"/><g class="pupil" data-cx="113" data-cy="88"><circle class="glow" cx="113" cy="88" r="2.8" fill="#ff3b4e"/></g></g>
+            <path d="M84 106 Q100 118 116 106" stroke="#2a1a1e" stroke-width="2" fill="#2a1a1e"/>
+            <path d="M86 107 L89 111 L92 108 L95 112 L98 109 L101 113 L104 109 L107 112 L110 108 L113 111 L115 107" stroke="#e8e2d6" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+            <path d="M80 112 L84 109 M120 112 L116 109" stroke="#6b5a5e" stroke-width="1"/>
+          </g>
+        </g>
+      </svg>
+    </button>
   </div>
-</section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <h2 class="sec-title"><small>01</small> Who I Am</h2>
-    <div class="about">
-      <div class="win">
-        <div class="bar"><i></i><i></i><span>about_me.txt</span></div>
-        <div class="body">
-          <p>I'm an <b>AI &amp; Data Science student</b> who loves creating powerful systems that have a real impact — systems that change the whole game by taking care of our data to build the highest forms of intelligence.</p>
-          <p>My focus is <b>machine learning, deep learning, NLP and LLMs</b>: Retrieval-Augmented Generation, local LLMs with Ollama, LLM benchmarking, computer vision, and forecasting on big data.</p>
-          <p>I back it up with <b>data engineering and MLOps</b> — streaming pipelines, experiment tracking and deployment — so models don't just work in a notebook, they ship.</p>
-          <p>Right now I'm looking for a <b>4–6 month PFE</b> in AI / data.</p>
-        </div>
-      </div>
-      <div class="win pk">
-        <div class="bar"><i></i><i></i><span>profile.exe</span></div>
-        <div class="body">
-          <div class="row"><span>Status</span><span class="ok">Seeking PFE</span></div>
-          <div class="row"><span>Focus</span><span>AI · LLMs · Data Science</span></div>
-          <div class="row"><span>Studying</span><span>M.Sc. AI &amp; Data Science</span></div>
-          <div class="row"><span>Location</span><span>Morocco</span></div>
-          <div class="row"><span>GitHub</span><a href="https://github.com/vany-gr34" target="_blank">vany-gr34</a></div>
-          <div class="row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/kaouthar-hamdan/" target="_blank">kaouthar-hamdan</a></div>
-          <div class="row"><span>Kaggle</span><a href="https://www.kaggle.com/kaoutharhamdan" target="_blank">kaoutharhamdan</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <header class="nav" id="top">
+    <a href="#top" class="brand" aria-label="Kaouthar Hamdan, back to top">
+      <svg class="brand-rose" aria-hidden="true"><use href="#rose"/></svg>Kaouthar
+    </a>
+    <button class="mood-btn" type="button" aria-pressed="false" title="Switch the garden to night">
+      <span class="sr">Night garden</span>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">
+      <span class="sr">Menu</span><span class="burger" aria-hidden="true"></span>
+    </button>
+    <nav aria-label="Main">
+      <ul id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#path">Journey</a></li>
+        <li><a href="#garden">Skills</a></li>
+        <li><a href="#beyond">Beyond</a></li>
+        <li><a href="#contact" class="nav-cta">Say hello</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="wrap">
-    <h2 class="sec-title"><small>02</small> Skills &amp; Tools</h2>
-    <div class="grid3">
-      <div class="win tl"><div class="bar"><i></i><span>ml_and_ai</span></div><div class="body"><div class="tags"><span>Scikit-learn</span><span>PyTorch</span><span>TensorFlow</span><span>Hugging Face</span><span>Deep Learning</span><span>Computer Vision</span><span>Forecasting</span></div></div></div>
-      <div class="win pk"><div class="bar"><i></i><span>llms_and_nlp</span></div><div class="body"><div class="tags"><span>LLMs</span><span>RAG</span><span>Ollama</span><span>LLM Benchmarking</span><span>NLP</span><span>Arabic NLP</span><span>Vector DBs</span></div></div></div>
-      <div class="win"><div class="bar"><i></i><span>mlops</span></div><div class="body"><div class="tags"><span>MLflow</span><span>Docker Compose</span><span>FastAPI</span><span>CI/CD</span><span>MinIO</span></div></div></div>
-      <div class="win"><div class="bar"><i></i><span>languages</span></div><div class="body"><div class="tags"><span>Python</span><span>Java</span><span>JavaScript</span><span>Bash</span></div></div></div>
-      <div class="win pk"><div class="bar"><i></i><span>data_engineering</span></div><div class="body"><div class="tags"><span>Apache Spark</span><span>Kafka</span><span>Airflow</span><span>NiFi</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span></div></div></div>
-      <div class="win tl"><div class="bar"><i></i><span>viz_and_bi</span></div><div class="body"><div class="tags"><span>Grafana</span><span>Metabase</span><span>Power BI</span></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="wrap">
-    <h2 class="sec-title"><small>03</small> Featured Projects</h2>
-    <div class="projects">
-
-      <div class="win feat">
-        <div class="bar"><i></i><i></i><span>amazon_sentiment.exe</span><a href="https://github.com/vany-gr34/amazon_sentiment_analysis" target="_blank">GitHub ↗</a></div>
-        <div class="body">
-          <h3>Amazon Sentiment Analysis Platform</h3>
-          <p>A real-time NLP pipeline for sentiment analysis on Amazon product reviews, with a full MLOps lifecycle — Kafka ingestion, RoBERTa inference, MLflow tracking and Grafana dashboards — all containerized with Docker Compose.</p>
-          <div class="flow"><span>Kafka</span><i>→</i><span>Spark Streaming</span><i>→</i><span>RoBERTa / FastAPI</span><i>→</i><span>MongoDB</span><i>→</i><span>Grafana</span></div>
-          <div class="tags"><span>RoBERTa</span><span>NLP</span><span>MLflow</span><span>FastAPI</span><span>Kafka</span><span>Spark</span><span>Airflow</span><span>Docker</span><span>MongoDB</span><span>Grafana</span></div>
-        </div>
+  <main id="main">
+    <!-- ============ HERO: the rose garden ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="scene" aria-hidden="true">
+        <div class="stars"></div>
+        <div class="sun"></div>
+        <div class="flash"></div>
+        <svg class="hill h1" data-depth="0.10" viewBox="0 0 1600 300" preserveAspectRatio="none"><path d="M0 120 C220 40 420 60 640 110 S1080 30 1300 80 S1520 100 1600 70 L1600 300 L0 300Z"/></svg>
+        <svg class="hill h2" data-depth="0.20" viewBox="0 0 1600 300" preserveAspectRatio="none"><path d="M0 150 C260 90 480 170 760 120 S1200 60 1600 130 L1600 300 L0 300Z"/></svg>
+        <svg class="hill h3" data-depth="0.32" viewBox="0 0 1600 300" preserveAspectRatio="none"><path d="M0 190 C300 140 520 200 820 170 S1330 130 1600 180 L1600 300 L0 300Z"/></svg>
+        <!-- rose vines and bushes, filled in by script -->
+        <svg class="vine left" viewBox="0 0 260 700" preserveAspectRatio="xMinYMax meet"></svg>
+        <svg class="vine right" viewBox="0 0 260 700" preserveAspectRatio="xMaxYMax meet"></svg>
+        <div class="fog f1"></div><div class="fog f2"></div><div class="fog f3"></div>
+        <div class="eyes e1"><i></i><i></i></div><div class="eyes e2"><i></i><i></i></div><div class="eyes e3"><i></i><i></i></div>
       </div>
 
-      <div class="win pk">
-        <div class="bar"><i></i><i></i><span>legal_rag.exe</span><em>in progress</em></div>
-        <div class="body">
-          <h3>Moroccan Legal RAG System</h3>
-          <p>Arabic NLP and Retrieval-Augmented Generation for Moroccan legal documents: OCR-powered processing, hybrid semantic retrieval, vector databases, and LLM-generated contextual legal answers.</p>
-          <div class="tags"><span>Arabic NLP</span><span>RAG</span><span>OCR</span><span>Vector DB</span><span>LLMs</span><span>Semantic Search</span></div>
+      <div class="hero-text">
+        <p class="badge reveal"><span class="dot" aria-hidden="true"></span> Open to a 6-month PFE · from February 2027</p>
+        <p class="hello reveal" data-day="Hello, I&rsquo;m" data-night="Come closer, if you dare. I&rsquo;m">Hello, I'm</p>
+        <h1 id="hero-title" class="reveal">
+          <span class="word">Kaouthar</span>
+          <span class="word pinkword">Hamdan</span>
+        </h1>
+        <p class="role reveal">AI &amp; Software Engineering</p>
+        <p class="lede reveal">
+          I grow intelligent systems: LLM agents, retrieval-augmented generation and the data pipelines
+          that keep them honest, with care, curiosity and a little bit of magic.
+        </p>
+        <div class="ctas reveal">
+          <a class="btn primary" href="#projects">See my work <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="https://github.com/vany-gr34" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
+    </section>
 
-      <div class="win tl">
-        <div class="bar"><i></i><i></i><span>starks.exe</span><a href="https://github.com/vany-gr34/starks_v" target="_blank">GitHub ↗</a></div>
-        <div class="body">
-          <h3>Starks — Defect Detection</h3>
-          <p>End-to-end industrial defect detection built on YOLOv11 for real-time quality inspection: computer vision, automated ML pipelines and deployment-ready REST APIs for manufacturing.</p>
-          <div class="tags"><span>YOLOv11</span><span>Computer Vision</span><span>MLOps</span><span>REST API</span><span>Real-time Detection</span></div>
-        </div>
-      </div>
-
-      <div class="win">
-        <div class="bar"><i></i><i></i><span>stock_analytics.exe</span><a href="https://github.com/vany-gr34/Stock-analytics-" target="_blank">GitHub ↗</a></div>
-        <div class="body">
-          <h3>Stock Analytics Platform</h3>
-          <p>Analytics platform for stock market data: time-series analysis, market indicators and interactive dashboards.</p>
-          <div class="tags"><span>Python</span><span>Time-Series</span><span>Analytics</span><span>Dashboards</span></div>
-        </div>
-      </div>
-
-      <div class="win pk">
-        <div class="bar"><i></i><i></i><span>energy_bi.exe</span></div>
-        <div class="body">
-          <h3>BI Energy Analytics Platform</h3>
-          <p>End-to-end BI on hourly electrical energy consumption (PJM dataset): ETL, KPI dashboards, time-series analysis and automated reporting.</p>
-          <div class="tags"><span>ETL</span><span>Power BI</span><span>Time-Series</span><span>KPI Tracking</span></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="wrap">
-    <h2 class="sec-title"><small>04</small> Experience</h2>
-    <div class="time">
-      <div class="win">
-        <div class="bar"><i></i><span>yazaki_bsc.log</span></div>
-        <div class="body">
-          <h3>Yazaki BSC — Data Science Intern</h3>
-          <p><b>Industrial Analytics —</b> Processing SAP manufacturing data to support production analysis and forecasting.</p>
-          <p style="margin-top:.7rem"><b>Decision Intelligence —</b> Contributing to a modular decision support system integrating prediction, forecasting, optimization and explainability.</p>
-          <div class="tags" style="margin-top:.9rem"><span>Python</span><span>SAP Data</span><span>Forecasting</span><span>Optimization</span><span>Decision Support</span></div>
-        </div>
-      </div>
-      <div class="win pk">
-        <div class="bar"><i></i><span>smart_automation.log</span></div>
-        <div class="body">
-          <h3>Smart Automation Technologies — AI Intern</h3>
-          <p><b>Predictive Maintenance —</b> Developed a network security system for cyberattack classification using CICIDS2018 data and machine learning models.</p>
-          <p style="margin-top:.7rem"><b>Intelligent Security Assistant —</b> Integrated a retrieval-based chatbot and monitoring dashboard for security analysis and network insights.</p>
-          <div class="tags" style="margin-top:.9rem"><span>Python</span><span>LSTM</span><span>XGBoost</span><span>RAG</span><span>Network Security</span></div>
-        </div>
+    <!-- ribbon -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>LLM agents <i>·</i> RAG <i>·</i> Arabic NLP <i>·</i> computer vision <i>·</i> data pipelines <i>·</i> MLOps <i>·</i> optimisation <i>·</i> FastAPI <i>·</i> curiosity <i>·</i>&nbsp;</span>
+        <span>LLM agents <i>·</i> RAG <i>·</i> Arabic NLP <i>·</i> computer vision <i>·</i> data pipelines <i>·</i> MLOps <i>·</i> optimisation <i>·</i> FastAPI <i>·</i> curiosity <i>·</i>&nbsp;</span>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- BEYOND -->
-<section id="beyond" class="beyond">
-  <div class="wrap">
-    <h2 class="sec-title"><small>05</small> Beyond the CV</h2>
-    <div class="grid3">
-      <div class="win pk"><div class="bar"><i></i><i></i><span>hobbies</span></div><div class="body">
-        <p><b>reading</b><br>I love seeing how humans can be creative in interpreting the universe.</p>
-        <p><b>writing</b><br>Our only way to really explain the unexplained. A Substack is coming ✦</p></div></div>
-      <div class="win"><div class="bar"><i></i><i></i><span>life_out_of_screen</span></div><div class="body">
-        <p>Running and hiking — the kind of hiking where you stop to observe nature.</p></div></div>
-      <div class="win tl"><div class="bar"><i></i><i></i><span>Pov</span></div><div class="body">
-        <p>I also love electronics.</p><p>I believe in human intelligence.</p><p>Tech isn’t the problem or the answer. It’s a tool, and humanity wins when we learn how to use it well.</p></div></div>
-    </div>
-  </div>
-</section>
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="about-text reveal">
+          <p class="kicker">About</p>
+          <h2 id="about-title">A builder who loves <span class="hl">thinking things</span></h2>
+          <p>
+            I'm a Master's student in AI and Data Science at the Faculty of Sciences and Techniques of Tangier.
+            I'm drawn to the parts of AI that have to work in the real world: orchestrating agents, wiring LLMs
+            into reliable backends, and building retrieval that you can measure.
+          </p>
+          <p>
+            I like systems that are honest about what they know. That shows up in my work as tests,
+            evaluation sets, and READMEs that report the results that didn't go my way too.
+          </p>
+          <p>
+            Right now I'm looking for a <strong>6-month end-of-studies internship (PFE)</strong> in AI or software
+            engineering, starting <strong>February 2027</strong>, in Morocco or France.
+          </p>
+        </div>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <h2 class="sec-title"><small>06</small> Let's Connect</h2>
-    <div class="contact">
-      <div>
-        <h2>Let's build<br><em>something</em> ✿</h2>
-        <div class="win pk looking">
-          <div class="bar"><i></i><i></i><span>what_im_looking_for.txt</span></div>
-          <div class="body"><p><b>A team that builds together, a clean pipeline and a hard AI or data problem.</b></p><p style="margin-top:.7rem">A PFE of 4 to 6 months in AI / data.</p></div>
+        <aside class="facts reveal" aria-label="Quick facts">
+          <svg class="facts-rose" aria-hidden="true"><use href="#rose"/></svg>
+          <dl>
+            <div><dt>Studying</dt><dd>M.Sc. AI &amp; Data Science, FST Tangier (2025–2027)</dd></div>
+            <div><dt>Before that</dt><dd>B.Sc. Data Analytics, ranked 2nd of 82</dd></div>
+            <div><dt>Based in</dt><dd>Tangier, Morocco</dd></div>
+            <div><dt>Languages</dt><dd>Arabic, French, English</dd></div>
+            <div><dt>Research</dt><dd>Co-author, Arabic legal RAG paper accepted at ICCT 2026</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section tinted" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Selected projects</p>
+          <h2 id="projects-title">Things I&rsquo;ve <em>grown</em></h2>
+          <p class="sub">Agents and RAG, data pipelines, computer vision and optimisation. Filter by theme:</p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="llm" aria-pressed="false">LLMs &amp; agents</button>
+          <button class="chip" data-filter="data" aria-pressed="false">Data &amp; MLOps</button>
+          <button class="chip" data-filter="vision" aria-pressed="false">Vision</button>
+          <button class="chip" data-filter="opt" aria-pressed="false">Optimisation</button>
+        </div>
+
+        <div class="projects">
+          <article class="project pink feature reveal" data-tags="llm">
+            <svg class="p-rose" aria-hidden="true"><use href="#rose"/></svg>
+            <p class="p-tag">Agents · Planning</p>
+            <h3>Koru</h3>
+            <p>
+              A scheduling platform that looks after the person, not just their tasks. You describe your week in plain
+              words, a LangGraph agent turns it into a draft, and an OR-Tools CP-SAT solver places work around protected rest.
+              Nothing changes until you approve the draft.
+            </p>
+            <ul class="p-points">
+              <li>FastAPI backend, PostgreSQL state, human-in-the-loop approval and resume</li>
+              <li>Replanning that keeps sessions the change doesn't touch</li>
+            </ul>
+            <ul class="stack" aria-label="Tools">
+              <li>LangGraph</li><li>Ollama</li><li>OR-Tools</li><li>FastAPI</li><li>PostgreSQL</li><li>React</li>
+            </ul>
+            <a class="p-link" href="https://github.com/vany-gr34/Koru" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="project green feature reveal" data-tags="llm">
+            <svg class="p-rose" aria-hidden="true"><use href="#rose"/></svg>
+            <p class="p-tag">RAG · Arabic NLP · Team project</p>
+            <h3>Moroccan Legal RAG</h3>
+            <p>
+              A question-answering platform over more than 2,360 structured Moroccan legal articles, built with my team.
+              We compared dense, BM25 and hybrid retrieval on 32 annotated Arabic questions: hybrid retrieval found the
+              reference article in the top five for 22 of them.
+            </p>
+            <ul class="p-points">
+              <li>The paper behind it was accepted at ICCT 2026</li>
+            </ul>
+            <ul class="stack" aria-label="Tools">
+              <li>FastAPI</li><li>pgvector</li><li>BM25</li><li>Hybrid search</li><li>OCR</li><li>Docker</li>
+            </ul>
+            <a class="p-link" href="https://github.com/vany-gr34/Moroccan-Legal-RAG-" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="project green reveal" data-tags="data llm">
+            <svg class="p-rose" aria-hidden="true"><use href="#rose"/></svg>
+            <p class="p-tag">Streaming · MLOps · Team project</p>
+            <h3>Amazon Sentiment Analysis</h3>
+            <p>
+              A real-time pipeline for product reviews: Kafka and Spark Streaming feed a pretrained RoBERTa model
+              served with FastAPI, tracked in MLflow, with Grafana and Metabase dashboards.
+            </p>
+            <ul class="stack" aria-label="Tools">
+              <li>Kafka</li><li>Spark</li><li>RoBERTa</li><li>MLflow</li><li>Airflow</li><li>MongoDB</li>
+            </ul>
+            <a class="p-link" href="https://github.com/vany-gr34/amazon_sentiment_analysis" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="project pink reveal" data-tags="vision">
+            <svg class="p-rose" aria-hidden="true"><use href="#rose"/></svg>
+            <p class="p-tag">Computer vision</p>
+            <h3>EagleScanAI</h3>
+            <p>
+              YOLO11n finds six kinds of steel surface defects in uploaded images, and a Flask demo returns the annotated
+              image with confidence scores for a person to review. The README shows how precision and recall trade off
+              with the confidence threshold.
+            </p>
+            <ul class="stack" aria-label="Tools">
+              <li>YOLO11</li><li>PyTorch</li><li>Flask</li>
+            </ul>
+            <a class="p-link" href="https://github.com/vany-gr34/starks_v" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="project green reveal" data-tags="vision">
+            <svg class="p-rose" aria-hidden="true"><use href="#rose"/></svg>
+            <p class="p-tag">Video · Benchmark · With Mohamed El Attar</p>
+            <h3>Criminal Behavior Detection</h3>
+            <p>
+              Seven video-classification models compared on 3,274 surveillance clips labelled violence, theft or normal.
+              The best, MViT-v2-S, reached 90.04% accuracy on 492 test clips.
+            </p>
+            <ul class="stack" aria-label="Tools">
+              <li>PyTorch</li><li>Video transformers</li><li>3D CNNs</li>
+            </ul>
+            <a class="p-link" href="https://github.com/vany-gr34/Criminal-Behavior-Detection-" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="project pink reveal" data-tags="opt">
+            <svg class="p-rose" aria-hidden="true"><use href="#rose"/></svg>
+            <p class="p-tag">Metaheuristics</p>
+            <h3>Harris Hawks Optimisation</h3>
+            <p>
+              Harris Hawks Optimisation adapted to routing problems (TSP and CVRP) and benchmarked fairly against a
+              genetic algorithm and simulated annealing. The honest result: this adaptation still trails both, and the
+              ablations show which parts matter.
+            </p>
+            <ul class="stack" aria-label="Tools">
+              <li>Python</li><li>NumPy</li><li>TSPLIB</li>
+            </ul>
+            <a class="p-link" href="https://github.com/vany-gr34/harris-hawks-optimisation" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
       </div>
-      <div>
-        <div class="catwrap"><svg><use href="#cat"/></svg></div>
-        <div class="links">
-          <a href="mailto:hamdankaouthar@gmail.com"><span><small>Email</small><b>hamdankaouthar@gmail.com</b></span>↗</a>
-          <a href="https://www.linkedin.com/in/kaouthar-hamdan/" target="_blank"><span><small>LinkedIn</small><b>kaouthar-hamdan</b></span>↗</a>
-          <a href="https://github.com/vany-gr34" target="_blank"><span><small>GitHub</small><b>vany-gr34</b></span>↗</a>
-          <a href="tel:+212656918851"><span><small>Phone</small><b>+212 6 56 91 88 51</b></span>↗</a>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section id="path" class="section" aria-labelledby="path-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Journey</p>
+          <h2 id="path-title">Where I&rsquo;ve <em>grown</em></h2>
+        </div>
+
+        <ol class="trail">
+          <li class="stop reveal">
+            <svg class="bloom" aria-hidden="true"><use href="#rose"/></svg>
+            <div class="card">
+              <p class="when">Jul – Sep 2026</p>
+              <h3>Data Science Intern · Yazaki BSC</h3>
+              <p>Analysed 1,197 SAP stock movements across 148 references and compared one-week-ahead forecasting models on a chronological test set.</p>
+              <p>Built a FastAPI prototype with training and forecasting endpoints, automated pipeline tests and checks for temporal leakage.</p>
+            </div>
+          </li>
+          <li class="stop reveal">
+            <svg class="bloom" aria-hidden="true"><use href="#rose"/></svg>
+            <div class="card">
+              <p class="when">2025 – 2027</p>
+              <h3>M.Sc. AI &amp; Data Science · FST Tangier</h3>
+              <p>M1 grade 15.05/20. Coursework and projects in deep learning, NLP, computer vision, optimisation and MLOps.</p>
+            </div>
+          </li>
+          <li class="stop reveal">
+            <svg class="bloom" aria-hidden="true"><use href="#rose"/></svg>
+            <div class="card">
+              <p class="when">Apr – Jun 2025</p>
+              <h3>Data Science &amp; AI Intern · Smart Automation Technologies</h3>
+              <p>Co-developed a RAG assistant for network-maintenance documentation with MiniLM and Pinecone.</p>
+              <p>Co-developed a monitoring prototype combining LSTM traffic forecasting, XGBoost classification and alerts in a React dashboard, in real-time simulation.</p>
+            </div>
+          </li>
+          <li class="stop reveal">
+            <svg class="bloom" aria-hidden="true"><use href="#rose"/></svg>
+            <div class="card">
+              <p class="when">2024 – 2025</p>
+              <h3>Team Lead · IT Geeks Club</h3>
+              <p>Co-organised a hackathon on water-related challenges and several technical events.</p>
+            </div>
+          </li>
+          <li class="stop reveal">
+            <svg class="bloom" aria-hidden="true"><use href="#rose"/></svg>
+            <div class="card">
+              <p class="when">2022 – 2025</p>
+              <h3>B.Sc. Data Analytics · FST Tangier</h3>
+              <p>Graduated 2nd of 82.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="garden" class="section tinted" aria-labelledby="garden-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Skills</p>
+          <h2 id="garden-title">What I <em>work with</em></h2>
+        </div>
+        <div class="beds">
+          <div class="bed pink reveal">
+            <h3>Software engineering</h3>
+            <ul class="seeds"><li>Python</li><li>SQL</li><li>FastAPI</li><li>Flask</li><li>REST APIs</li><li>Git</li><li>pytest</li><li>JavaScript</li></ul>
+          </div>
+          <div class="bed green reveal">
+            <h3>LLMs &amp; agents</h3>
+            <ul class="seeds"><li>LangGraph</li><li>RAG</li><li>Embeddings</li><li>BM25</li><li>Hybrid search (RRF)</li><li>Ollama</li><li>Pinecone</li><li>pgvector</li></ul>
+          </div>
+          <div class="bed green reveal">
+            <h3>Data &amp; infrastructure</h3>
+            <ul class="seeds"><li>Docker Compose</li><li>PostgreSQL</li><li>Kafka</li><li>Spark</li><li>Airflow</li><li>MongoDB</li><li>Grafana</li></ul>
+          </div>
+          <div class="bed pink reveal">
+            <h3>ML &amp; optimisation</h3>
+            <ul class="seeds"><li>PyTorch</li><li>scikit-learn</li><li>MLflow</li><li>XGBoost</li><li>LSTM</li><li>OR-Tools CP-SAT</li><li>Metaheuristics</li></ul>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- ============ BEYOND ============ -->
+    <section id="beyond" class="section" aria-labelledby="beyond-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Beyond the screen</p>
+          <h2 id="beyond-title">Away from the <em>keyboard</em></h2>
+        </div>
+        <div class="beyond">
+          <div class="petal reveal">
+            <span class="icon" aria-hidden="true">❧</span>
+            <h3>Reading</h3>
+            <p>I love seeing how creative people are in interpreting the universe.</p>
+          </div>
+          <div class="petal reveal">
+            <span class="icon" aria-hidden="true">✎</span>
+            <h3>Writing</h3>
+            <p>Our only way to really explain the unexplained. I write on Substack.</p>
+          </div>
+          <div class="petal reveal">
+            <span class="icon" aria-hidden="true">☘</span>
+            <h3>Moving outside</h3>
+            <p>Calisthenics, running, and the kind of hiking where you stop to watch nature.</p>
+          </div>
+          <div class="petal reveal">
+            <span class="icon" aria-hidden="true">❦</span>
+            <h3>Solarpunk</h3>
+            <p>Tech isn't the problem or the answer. It's a tool, and we win when we learn to use it well.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="letter reveal">
+          <svg class="l-rose a" aria-hidden="true"><use href="#rose"/></svg>
+          <svg class="l-rose b" aria-hidden="true"><use href="#rose"/></svg>
+          <p class="kicker">Contact</p>
+          <h2 id="contact-title">Let&rsquo;s build something <em>together</em></h2>
+          <p>
+            I'm looking for a team that builds together, a clean pipeline and a hard AI or data problem:
+            a 6-month PFE from February 2027.
+          </p>
+          <ul class="links">
+            <li><a href="mailto:hamdankaouthar@gmail.com"><span aria-hidden="true">✉</span> hamdankaouthar@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/kaouthar-hamdan/" target="_blank" rel="noopener"><span aria-hidden="true">in</span> LinkedIn</a></li>
+            <li><a href="https://github.com/vany-gr34" target="_blank" rel="noopener"><span aria-hidden="true">⌥</span> GitHub</a></li>
+            <li><a href="https://www.kaggle.com/kaoutharhamdan" target="_blank" rel="noopener"><span aria-hidden="true">k</span> Kaggle</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <svg class="foot-bushes" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 70 C60 30 120 40 160 60 C200 20 280 20 320 55 C360 25 440 30 470 62 C520 22 600 24 640 58 C690 20 770 26 800 60 C850 24 930 22 960 58 C1010 26 1080 30 1120 62 C1160 20 1240 24 1280 58 C1330 26 1400 30 1440 62 C1490 28 1560 34 1600 60 L1600 120Z"/></svg>
+    <div class="foot-inner">
+      <p>Made by hand with HTML, CSS and a little JavaScript · Kaouthar Hamdan © 2026</p>
+      <p class="mood-note"><span class="day-only">Try the moon in the menu bar after dark.</span><span class="night-only">The roses only bite after midnight.</span></p>
     </div>
-  </div>
-</section>
+  </footer>
 
-<footer>✦ Built with love ✦ Kaouthar Hamdan <span>© 2026</span></footer>
-
+  <script src="script.js" defer></script>
 </body>
 </html>
